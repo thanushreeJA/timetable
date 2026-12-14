@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Application Portal</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 35px 15px;
+      background: #eaf3f4;
+      color: #263746;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: auto;
+    }
+
+    h1 {
+      color: #174b50;
+      margin-bottom: 5px;
+      font-size: 30px;
+    }
+
+    .intro {
+      color: #71858b;
+      margin-bottom: 25px;
+      font-size: 14px;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 32px;
+      border-radius: 18px;
+      border-top: 5px solid #168b83;
+      box-shadow: 0 8px 25px rgba(25, 70, 75, 0.10);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #31565a;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d5e2e3;
+      border-radius: 9px;
+      background: #f9fcfc;
+      font: inherit;
+      font-size: 13px;
+      color: #263746;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #168b83;
+      box-shadow: 0 0 0 3px rgba(22, 139, 131, 0.12);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .required {
+      color: #d65b68;
+    }
+
+    .consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 12px 0 22px;
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    .consent input {
+      width: auto;
+      margin-top: 4px;
+      accent-color: #168b83;
+    }
+
+    button {
+      border: none;
+      border-radius: 9px;
+      padding: 13px 24px;
+      background: #168b83;
+      color: white;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #116d67;
+      transform: translateY(-2px);
+    }
+
+    .result {
+      display: none;
+      margin-top: 22px;
+      padding: 25px;
+      background: #eef8f5;
+      border: 1px solid #cce7dd;
+      border-radius: 12px;
+    }
+
+    .result h2 {
+      color: #176d59;
+      margin-top: 0;
+    }
+
+    .result p {
+      padding-bottom: 9px;
+      border-bottom: 1px solid #d9ebe3;
+      font-size: 14px;
+    }
+
+    .result strong {
+      display: inline-block;
+      min-width: 145px;
+      color: #31565a;
+    }
+
+    @media (max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .full {
+        grid-column: auto;
+      }
+
+      .card {
+        padding: 20px;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      form, .intro {
+        display: none;
+      }
+
+      .card {
+        border: none;
+        box-shadow: none;
+      }
+
+      .result {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <h1>Student Application Portal</h1>
+    <p class="intro">
+      Please provide the required details to complete your application.
+    </p>
+
+    <section class="card">
+
+      <form id="applicationForm">
+
+        <div class="grid">
+
+          <div class="field">
+            <label for="name">Full Name <span class="required">*</span></label>
+            <input type="text" id="name" name="name" required>
+          </div>
+
+          <div class="field">
+            <label for="email">Email ID <span class="required">*</span></label>
+            <input type="email" id="email" name="email" required>
+          </div>
+
+          <div class="field">
+            <label for="phone">Contact Number <span class="required">*</span></label>
+            <input type="tel" id="phone" name="phone" required>
+          </div>
+
+          <div class="field">
+            <label for="birthDate">Date of Birth <span class="required">*</span></label>
+            <input type="date" id="birthDate" name="birthDate" required>
+          </div>
+
+          <div class="field">
+            <label for="gender">Gender <span class="required">*</span></label>
+            <select id="gender" name="gender" required>
+              <option value="">Select Gender</option>
+              <option>Female</option>
+              <option>Male</option>
+              <option>Non-binary</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="course">Select Program <span class="required">*</span></label>
+            <select id="course" name="course" required>
+              <option value="">Select Program</option>
+              <option>Computer Science</option>
+              <option>Business Administration</option>
+              <option>Design</option>
+              <option>Engineering</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="address">Residential Address <span class="required">*</span></label>
+            <input type="text" id="address" name="address" required>
+          </div>
+
+          <div class="field full">
+            <label for="statement">Personal Introduction</label>
+            <textarea id="statement" name="statement"
+              maxlength="1000" placeholder="Write a few lines about yourself..."></textarea>
+          </div>
+
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" id="consent" required>
+          <span>I confirm that all the details entered above are correct. <span class="required">*</span></span>
+        </label>
+
+        <button type="submit">Submit Details</button>
+
+      </form>
+
+      <div id="result" class="result" aria-live="polite">
+
+        <h2>Application Completed!</h2>
+
+        <p><strong>Full Name:</strong> <span id="outName"></span></p>
+        <p><strong>Email ID:</strong> <span id="outEmail"></span></p>
+        <p><strong>Contact Number:</strong> <span id="outPhone"></span></p>
+        <p><strong>Date of Birth:</strong> <span id="outBirthDate"></span></p>
+        <p><strong>Gender:</strong> <span id="outGender"></span></p>
+        <p><strong>Program:</strong> <span id="outCourse"></span></p>
+        <p><strong>Address:</strong> <span id="outAddress"></span></p>
+        <p><strong>Introduction:</strong> <span id="outStatement"></span></p>
+
+        <button type="button" onclick="window.print()">Print Details</button>
+
+      </div>
+
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <script>
+    $("#applicationForm").on("submit", function(event) {
+
+      event.preventDefault();
+
+      $("#outName").text($("#name").val());
+      $("#outEmail").text($("#email").val());
+      $("#outPhone").text($("#phone").val());
+      $("#outBirthDate").text($("#birthDate").val());
+      $("#outGender").text($("#gender").val());
+      $("#outCourse").text($("#course").val());
+      $("#outAddress").text($("#address").val());
+      $("#outStatement").text($("#statement").val() || "Not provided");
+
+      $("#applicationForm").hide();
+      $("#result").show();
+
+    });
+  </script>
+
+</body>
+</html>
