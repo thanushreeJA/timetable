@@ -1,177 +1,83 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Online Application Form</title>
+    <title>My Resume</title>
+    <link rel="stylesheet" href="style.css">
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #eaf2f8;
-            margin: 0;
-            padding: 30px;
-        }
-
-        .form-box {
-            width: 450px;
-            max-width: 100%;
-            margin: auto;
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-sizing: border-box;
-        }
-
-        h2 {
-            text-align: center;
-            color: #24527a;
-        }
-
-        label {
-            display: block;
-            margin-top: 15px;
-            font-weight: bold;
-        }
-
-        input, select, textarea {
-            width: 100%;
-            padding: 10px;
-            margin-top: 6px;
-            border: 1px solid #aaa;
-            border-radius: 5px;
-            box-sizing: border-box;
-        }
-
-        textarea {
-            height: 80px;
-            resize: vertical;
-        }
-
-        button {
-            width: 100%;
-            padding: 12px;
-            margin-top: 20px;
-            background: #24527a;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-
-        button:hover {
-            background: #173b5c;
-        }
-
-        #output {
-            display: none;
-            background: #e8f5e9;
-            padding: 15px;
-            margin-top: 20px;
-            border-radius: 8px;
-        }
-
-        #output h3 {
-            color: green;
-        }
-    </style>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js"></script>
 </head>
 
 <body>
 
-    <div class="form-box">
+<header>
+    <h1>Thanushree J A</h1>
 
-        <h2>Online Application Form</h2>
+    <nav>
+        <a href="index.html">Resume</a>
+        <a href="biodata.html">Bio-data</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
 
-        <form id="myForm">
+<div class="container">
 
-            <label>Full Name</label>
-            <input type="text" id="name" required>
+    <h2>Resume</h2>
 
-            <label>Email Address</label>
-            <input type="email" id="email" required>
+    <h3>Career Objective</h3>
 
-            <label>Phone Number</label>
-            <input type="tel" id="phone" required>
+    <p>
+        To build a successful career in the field of Computer Science
+        by improving my technical and problem-solving skills.
+    </p>
 
-            <label>Date of Birth</label>
-            <input type="date" id="dob" required>
+    <h3>Education</h3>
 
-            <label>Gender</label>
-            <select id="gender" required>
-                <option value="">Select Gender</option>
-                <option>Female</option>
-                <option>Male</option>
-                <option>Other</option>
-            </select>
+    <table>
+        <tr>
+            <th>Course</th>
+            <th>Institution</th>
+            <th>Status</th>
+        </tr>
 
-            <label>Program</label>
-            <select id="course" required>
-                <option value="">Select Program</option>
-                <option>Computer Science</option>
-                <option>Business Administration</option>
-                <option>Design</option>
-                <option>Engineering</option>
-                <option>Other</option>
-            </select>
+        <tr>
+            <td>B.E CSE</td>
+            <td>Bangalore Institute of Technology</td>
+            <td>Currently Pursuing</td>
+        </tr>
 
-            <label>Address</label>
-            <textarea id="address" required></textarea>
+        <tr>
+            <td>PUC</td>
+            <td>Higher Secondary</td>
+            <td>Completed</td>
+        </tr>
+    </table>
 
-            <label>About Yourself</label>
-            <textarea id="about"></textarea>
+    <h3>Technical Skills</h3>
 
-            <label>
-                <input type="checkbox" id="agree" required
-                style="width:auto">
-                I confirm that the details are correct.
-            </label>
+    <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>jQuery</li>
+        <li>C / C++</li>
+        <li>Python</li>
+        <li>SQL</li>
+    </ul>
 
-            <button type="submit">Submit Application</button>
+    <h3>Projects</h3>
 
-        </form>
+    <p>
+        <b>Resume and Bio-data Website</b> –
+        A multi-page website created using HTML, CSS,
+        JavaScript and jQuery.
+    </p>
 
-        <div id="output">
-            <h3>Application Submitted Successfully!</h3>
-            <div id="details"></div>
-            <button type="button" onclick="window.print()">Print Application</button>
-        </div>
+</div>
 
-    </div>
-
-    <script>
-        document.getElementById("myForm").addEventListener("submit", function(event) {
-
-            event.preventDefault();
-
-            let name = document.getElementById("name").value;
-            let email = document.getElementById("email").value;
-            let phone = document.getElementById("phone").value;
-            let dob = document.getElementById("dob").value;
-            let gender = document.getElementById("gender").value;
-            let course = document.getElementById("course").value;
-            let address = document.getElementById("address").value;
-            let about = document.getElementById("about").value;
-
-            let details = document.getElementById("details");
-
-            details.innerHTML =
-                "<p><b>Name:</b> " + name + "</p>" +
-                "<p><b>Email:</b> " + email + "</p>" +
-                "<p><b>Phone:</b> " + phone + "</p>" +
-                "<p><b>Date of Birth:</b> " + dob + "</p>" +
-                "<p><b>Gender:</b> " + gender + "</p>" +
-                "<p><b>Program:</b> " + course + "</p>" +
-                "<p><b>Address:</b> " + address + "</p>" +
-                "<p><b>About:</b> " + (about || "Not provided") + "</p>";
-
-            document.getElementById("myForm").style.display = "none";
-            document.getElementById("output").style.display = "block";
-
-        });
-    </script>
+<footer>
+    <p>© 2026 Thanushree J A</p>
+</footer>
 
 </body>
 </html>
-```
