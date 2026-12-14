@@ -1,30 +1,34 @@
+
 $(document).ready(function() {
 
-    // jQuery effect
-    $(".container").hide().fadeIn(1000);
+    // Highlight the current page
+    let page = window.location.pathname.split("/").pop();
 
+    $("nav a").each(function() {
+        if ($(this).attr("href") === page) {
+            $(this).css("color", "#f9c74f");
+        }
+    });
 
-    // Form validation
+    // Contact form submission
     $("#contactForm").submit(function(event) {
 
         event.preventDefault();
 
-        var name = $("#name").val();
-        var email = $("#email").val();
-        var message = $("#message").val();
+        let name = $("#name").val();
 
-        if (name == "" || email == "" || message == "") {
+        $("#result").html(
+            "<h3>Thank you, " +
+            $("<div>").text(name).html() +
+            "! Your form has been submitted successfully.</h3>"
+        );
 
-            $("#result").text("Please fill all fields.");
-            $("#result").css("color", "red");
-
-        } else {
-
-            $("#result").text("Form submitted successfully!");
-            $("#result").css("color", "green");
-
-        }
-
+        $("#contactForm")[0].reset();
     });
 
 });
+
+// Print resume
+function printResume() {
+    window.print();
+}
